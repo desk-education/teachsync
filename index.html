@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
   <!--
   <style>
     
@@ -510,12 +511,12 @@
                 class="flex-1 min-w-[160px] text-sm bg-transparent focus:outline-none text-slate-800 placeholder:text-slate-400"
               />
               <datalist id="sectionSuggestions">
-                <option value="STEM1"></option>
-                <option value="STEM2"></option>
-                <option value="ABM1"></option>
-                <option value="ABM2"></option>
-                <option value="HUMSS1"></option>
-                <option value="HUMSS2"></option>
+                <option value="Darwin"></option>
+                <option value="Newton"></option>
+                <option value="Curie"></option>
+                <option value="Einstein"></option>
+                <option value="STEM A"></option>
+                <option value="HUMSS B"></option>
               </datalist>
             </div>
             <div class="flex items-center justify-between mt-1.5">
@@ -525,11 +526,11 @@
 
             <!-- One-Tap Quick Section Chips (Appends Multiple Sections) -->
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <button type="button" onclick="quickPickSection('Darwin')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ STEM1</button>
-              <button type="button" onclick="quickPickSection('Newton')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ STEM2</button>
-              <button type="button" onclick="quickPickSection('Curie')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ ABM1</button>
-              <button type="button" onclick="quickPickSection('Einstein')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ HUMSS1</button>
-              <button type="button" onclick="quickPickSection('STEM A')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ HUMSS2</button>
+              <button type="button" onclick="quickPickSection('Darwin')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ Darwin</button>
+              <button type="button" onclick="quickPickSection('Newton')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ Newton</button>
+              <button type="button" onclick="quickPickSection('Curie')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ Curie</button>
+              <button type="button" onclick="quickPickSection('Einstein')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ Einstein</button>
+              <button type="button" onclick="quickPickSection('STEM A')" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition">+ STEM A</button>
             </div>
           </div>
 
@@ -659,7 +660,7 @@
                 <th class="py-3.5 px-5">School, Grade &amp; Teacher</th>
                 <th class="py-3.5 px-4">Subjects Assigned</th>
                 <th class="py-3.5 px-4">Section(s)</th>
-                <th class="py-3.5 px-4">Updated</th>
+                <th class="py-3.5 px-3">Date</th>
                 <th class="py-3.5 px-5 text-right">Actions</th>
               </tr>
             </thead>
@@ -703,7 +704,7 @@
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">SHARON Verified</span>
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Developer Settings &amp; Data base Integration</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Manage School Parent Categories, Grade Level Categories, Per-Grade School-Aligned Teacher Access Codes in Server, CSV Exports, Local Demo Mode, Server connection URL, and the Data base Setup Guide.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Manage School Parent Categories, Grade Level Categories, Per-Grade School-Aligned Teacher Access Codes inServer, CSV Exports, Local Demo Mode, Server connection URL, and the Data base Setup Guide.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <button
@@ -751,12 +752,12 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-base font-extrabold text-slate-900">Per-Grade Level Access Codes (Aligned to Particular Schools &amp; Stored in Server)</h3>
+              <h3 class="text-base font-extrabold text-slate-900">Per-Grade Level Access Codes (Aligned to Particular Schools &amp; Stored inServer)</h3>
               <span id="teacherCodeStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">OFF (Edit/Delete Disabled)</span>
               <span id="accessCodeSheetSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">Sheet Sync Ready</span>
             </div>
             <p class="text-xs text-slate-500 mt-1">
-              For strict privacy, <strong>every Grade Level has its own distinct access code aligned to a particular School</strong>, and every code is persistently saved in the Server (<code class="px-1 py-0.5 bg-slate-100 rounded text-[11px] font-mono">Schools</code> &amp; <code class="px-1 py-0.5 bg-slate-100 rounded text-[11px] font-mono">AccessCodes</code> tabs) so all devices stay synchronized. When the Edit/Delete Gate is turned <strong>OFF</strong>, <strong>Edit Record</strong> and <strong>Delete Record</strong> are disabled. When turned <strong>ON</strong>, Edit and Delete are activated using that Grade Level's School-aligned access code.
+              For strict privacy, <strong>every Grade Level has its own distinct access code aligned to a particular School</strong>, and every code is persistently saved in theServer (<code class="px-1 py-0.5 bg-slate-100 rounded text-[11px] font-mono">Schools</code> &amp; <code class="px-1 py-0.5 bg-slate-100 rounded text-[11px] font-mono">AccessCodes</code> tabs) so all devices stay synchronized. When the Edit/Delete Gate is turned <strong>OFF</strong>, <strong>Edit Record</strong> and <strong>Delete Record</strong> are disabled. When turned <strong>ON</strong>, Edit and Delete are activated using that Grade Level's School-aligned access code.
             </p>
           </div>
         </div>
@@ -766,7 +767,7 @@
             type="button"
             onclick="syncAllAccessCodesToGoogleSheet(true)"
             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm cursor-pointer"
-            title="Push all School &amp; Grade Level Access Codes and Gate State directly to Server"
+            title="Push all School &amp; Grade Level Access Codes and Gate State directly toServer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -786,7 +787,7 @@
         </div>
       </div>
 
-      <!-- Configure / Update School + Grade Level Aligned Teacher Access Code (Hashed with SHARON & Saved to Server) -->
+      <!-- Configure / Update School + Grade Level Aligned Teacher Access Code (Hashed with SHARON & Saved toServer) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end bg-slate-50/80 p-4 rounded-xl border border-slate-200/80">
         <div class="lg:col-span-3">
           <label for="devSchoolAccessTargetSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
@@ -841,7 +842,7 @@
             Selected School + Grade Level Access Code SHARON Digest: <code id="teacherCodeHashPreview" class="text-[10px] bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">Initializing...</code>
           </p>
           <p id="lastCodeSheetSyncLabel" class="text-[11px] font-semibold text-emerald-700">
-            Server Persistence: Ready
+           Server Persistence: Ready
           </p>
         </div>
       </div>
@@ -852,7 +853,7 @@
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
             Grade Level Access Code Matrix for <span id="matrixSelectedSchoolLabel" class="text-indigo-700">Selected School</span>
           </h4>
-          <span class="text-[11px] text-slate-500">Each Grade Level has an isolated SHARON code saved in Server</span>
+          <span class="text-[11px] text-slate-500">Each Grade Level has an isolated SHARON code saved inServer</span>
         </div>
         <div id="schoolGradeCodesMatrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
@@ -869,7 +870,7 @@
           </div>
           <div>
             <h3 class="text-base font-extrabold text-slate-900">Grade Level Categories Management (1 Grade Level = 1 Isolated Category)</h3>
-            <p class="text-xs text-slate-500">Adding a new Grade Level automatically provisions a distinct SHARON access code per School and saves it to the Server.</p>
+            <p class="text-xs text-slate-500">Adding a new Grade Level automatically provisions a distinct SHARON access code per School and saves it to theServer.</p>
           </div>
         </div>
         <span id="gradeLevelCountBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 self-start sm:self-center">
@@ -911,7 +912,7 @@
           </div>
           <div>
             <h3 class="text-base font-extrabold text-slate-900">School Categories, Parent Names &amp; Per-Grade Access Codes</h3>
-            <p class="text-xs text-slate-500">Each School automatically maintains separate SHARON Teacher Access Codes for every Grade Level Category in Server.</p>
+            <p class="text-xs text-slate-500">Each School automatically maintains separate SHARON Teacher Access Codes for every Grade Level Category inServer.</p>
           </div>
         </div>
         <div class="flex items-center gap-2 self-start sm:self-center">
@@ -922,7 +923,7 @@
             type="button"
             onclick="syncAllAccessCodesToGoogleSheet(true)"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm"
-            title="Save school &amp; per-grade access codes directly to Server"
+            title="Save school &amp; per-grade access codes directly toServer"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -1054,8 +1055,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Synchronize Dataset &amp; Teacher Access Codes with Server (Data base Setup Guide)</h3>
-            <p class="text-xs text-slate-500">Follow these 4 steps to connect your live Server and persistently store per-grade Teacher Access Codes in under 2 minutes</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Synchronize Dataset &amp; Teacher Access Codes withServer (Data base Setup Guide)</h3>
+            <p class="text-xs text-slate-500">Follow these 4 steps to connect your liveServer and persistently store per-grade Teacher Access Codes in under 2 minutes</p>
           </div>
         </div>
       </div>
@@ -1065,9 +1066,9 @@
         <div class="flex gap-4">
           <div class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
           <div class="space-y-1">
-            <h4 class="font-bold text-slate-900">Prepare your Server Tabs</h4>
+            <h4 class="font-bold text-slate-900">Prepare yourServer Tabs</h4>
             <p class="text-xs sm:text-sm text-slate-600">
-              Create a new Server (or use your existing one). Rename the first tab at the bottom to <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">Records</code>. The Apps Script automatically creates and maintains two additional tabs: <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">Schools</code> (for School &amp; Grade metadata) and <code class="px-1.5 py-0.5 bg-slate-100 rounded text-amber-700 font-semibold">AccessCodes</code> (normalized per-School, per-Grade SHARON Teacher Access Codes &amp; Edit/Delete Gate status). In Row 1 of <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">Records</code>, add these exact column headers:
+              Create a newServer (or use your existing one). Rename the first tab at the bottom to <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">Records</code>. The Apps Script automatically creates and maintains two additional tabs: <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">Schools</code> (for School &amp; Grade metadata) and <code class="px-1.5 py-0.5 bg-slate-100 rounded text-amber-700 font-semibold">AccessCodes</code> (normalized per-School, per-Grade SHARON Teacher Access Codes &amp; Edit/Delete Gate status). In Row 1 of <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">Records</code>, add these exact column headers:
             </p>
             <div class="inline-flex flex-wrap gap-2 pt-1">
               <span class="px-2.5 py-1 rounded-md bg-slate-100 font-mono text-xs font-semibold text-slate-800">ID</span>
@@ -1110,7 +1111,7 @@
               </button>
             </div>
             <p class="text-xs sm:text-sm text-slate-600">
-              In your Server, click <strong>Extensions &rarr; Apps Script</strong>, delete any existing code in <code class="text-xs font-mono">Code.gs</code>, and paste the script below:
+              In yourServer, click <strong>Extensions &rarr; Apps Script</strong>, delete any existing code in <code class="text-xs font-mono">Code.gs</code>, and paste the script below:
             </p>
             <pre id="appsScriptSnippet" class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed"><code>const SHEET_NAME = 'Records';
 const SCHOOLS_SHEET_NAME = 'Schools';
@@ -1281,7 +1282,7 @@ function doPost(e) {
         status: 'success',
         savedAccessCodesCount: savedCount,
         syncedAt: nowIso,
-        message: 'Saved ' + savedCount + ' School &amp; Grade Level Teacher Access Code(s) to Google Sheet.'
+        message: 'Saved ' + savedCount + ' School &amp; Grade Level Teacher Access Code(s) toServer.'
       });
     }
 
@@ -1315,7 +1316,7 @@ function doPost(e) {
       return jsonResponse({
         status: 'success',
         syncedAt: nowIso,
-        message: 'Saved access code for ' + targetSchool + ' (' + targetGrade + ') to Google Sheet.'
+        message: 'Saved access code for ' + targetSchool + ' (' + targetGrade + ') toServer.'
       });
     }
 
@@ -1397,7 +1398,7 @@ function jsonResponse(obj) {
           <div class="space-y-2 flex-1">
             <h4 class="font-bold text-slate-900">Connect &amp; Test Your Web App URL</h4>
             <p class="text-xs sm:text-sm text-slate-600">
-              Verify or update the Web App URL below to test live synchronization with your Server:
+              Verify or update the Web App URL below to test live synchronization with yourServer:
             </p>
             <div class="flex flex-col sm:flex-row gap-2">
               <input
@@ -1561,7 +1562,6 @@ function jsonResponse(obj) {
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
-  <script src="script.js"></script>
 <!--
   <script>
   </script>
