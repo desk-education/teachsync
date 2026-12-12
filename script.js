@@ -69,7 +69,7 @@
         gradeLevel: 'Grade 11',
         teacher: 'Prof. Elena Rostova',
         subjects: ['Mathematics', 'Calculus'],
-        section: 'STEM3, TECHPRO6',
+        section: 'STEM A, Newton',
         updatedAt: formatTimestamp(new Date())
       },
       {
@@ -78,7 +78,7 @@
         gradeLevel: 'Grade 10',
         teacher: 'Mr. Marcus Vance',
         subjects: ['Science', 'Physics'],
-        section: 'STEM1',
+        section: 'Einstein',
         updatedAt: formatTimestamp(new Date())
       },
       {
@@ -87,7 +87,7 @@
         gradeLevel: 'Grade 9',
         teacher: 'Ms. Clara Mendoza',
         subjects: ['English', 'World Literature'],
-        section: 'ABM1, ABM2',
+        section: 'Curie, Darwin',
         updatedAt: formatTimestamp(new Date())
       }
     ];
@@ -271,7 +271,7 @@
       renderDeveloperSchoolsList();
       updateTeacherAccessCodeUI();
       await syncAllAccessCodesToGoogleSheet(false);
-      showToast(`Added Grade Level "${raw}" with unique per-school access codes and saved to Server.`, 'success');
+      showToast(`Added Grade Level "${raw}" with unique per-school access codes and saved toServer.`, 'success');
     }
 
     async function deleteGradeLevel(index) {
@@ -303,7 +303,7 @@
       renderDeveloperSchoolsList();
       updateTeacherAccessCodeUI();
       await syncAllAccessCodesToGoogleSheet(false);
-      showToast(`Removed Grade Level "${removed}" and updated Server.`, 'info');
+      showToast(`Removed Grade Level "${removed}" and updatedServer.`, 'info');
     }
 
     // =========================================================================
@@ -612,7 +612,7 @@
     }
 
     // =========================================================================
-    // PER-GRADE LEVEL TEACHER ACCESS CODE CONTROL (ON/OFF + SERVER PERSISTENCE)
+    // PER-GRADE LEVEL TEACHER ACCESS CODE CONTROL (ON/OFF +Server PERSISTENCE)
     // =========================================================================
     function updateAccessCodeSheetSyncBadge(state, labelText) {
       const badge = document.getElementById('accessCodeSheetSyncBadge');
@@ -622,7 +622,7 @@
           badge.textContent = labelText || 'Saving to Sheet...';
           badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200 animate-pulse';
         } else if (state === 'saved') {
-          badge.textContent = labelText || 'Saved in Server';
+          badge.textContent = labelText || 'Saved inServer';
           badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
         } else if (state === 'error') {
           badge.textContent = labelText || 'Sheet Sync Queued';
@@ -655,8 +655,8 @@
       await syncAllAccessCodesToGoogleSheet(false);
       showToast(
         teacherCodeEnabled
-          ? 'Teacher Access Code Edit/Delete Gate turned ON & saved to Server.'
-          : 'Teacher Access Code Edit/Delete Gate turned OFF & saved to Server.',
+          ? 'Teacher Access Code Edit/Delete Gate turned ON & saved toServer.'
+          : 'Teacher Access Code Edit/Delete Gate turned OFF & saved toServer.',
         teacherCodeEnabled ? 'success' : 'info'
       );
     }
@@ -719,9 +719,9 @@
 
       const synced = await upsertSingleAccessCodeToGoogleSheet(targetSchool, targetGrade, newHash);
       if (synced) {
-        showToast(`Saved unique Access Code for ${targetSchool} (${targetGrade}) directly to Server!`, 'success');
+        showToast(`Saved unique Access Code for ${targetSchool} (${targetGrade}) directly toServer!`, 'success');
       } else {
-        showToast(`Saved Access Code locally for ${targetSchool} (${targetGrade}); will auto-sync to Server when online.`, 'info');
+        showToast(`Saved Access Code locally for ${targetSchool} (${targetGrade}); will auto-sync toServer when online.`, 'info');
       }
     }
 
@@ -919,7 +919,7 @@
     }
 
     // =========================================================================
-    // MULTI-SCHOOL MANAGEMENT (DEVELOPER CONTROLLED & SAVED TO SERVER)
+    // MULTI-SCHOOL MANAGEMENT (DEVELOPER CONTROLLED & SAVED TOServer)
     // =========================================================================
     function loadSchoolsFromLocal() {
       const saved = localStorage.getItem(STORAGE_KEY_SCHOOLS);
@@ -1084,7 +1084,7 @@
       renderSchoolSelectors();
       updateTeacherAccessCodeUI();
       await syncAllAccessCodesToGoogleSheet(false);
-      showToast(`School "${name}" created with distinct access codes for all ${gradeLevels.length} Grade Levels & saved to Server.`, 'success');
+      showToast(`School "${name}" created with distinct access codes for all ${gradeLevels.length} Grade Levels & saved toServer.`, 'success');
     }
 
     async function editSchoolName(index) {
@@ -1114,7 +1114,7 @@
       renderSchoolSelectors();
       renderTable();
       await syncAllAccessCodesToGoogleSheet(false);
-      showToast(`Renamed school to "${cleanNewName}" and updated Server.`, 'success');
+      showToast(`Renamed school to "${cleanNewName}" and updatedServer.`, 'success');
     }
 
     async function deleteSchool(index) {
@@ -1139,7 +1139,7 @@
       renderSchoolSelectors();
       updateTeacherAccessCodeUI();
       await syncAllAccessCodesToGoogleSheet(false);
-      showToast(`Removed "${removed}" and updated Server.`, 'info');
+      showToast(`Removed "${removed}" and updatedServer.`, 'info');
     }
 
     async function syncAllAccessCodesToGoogleSheet(showFeedback = false) {
@@ -1147,12 +1147,12 @@
         localStorage.setItem(STORAGE_KEY_PENDING_CODE_SYNC, 'true');
         updateAccessCodeSheetSyncBadge('demo', 'Local Demo Mode (Not Connected)');
         if (showFeedback) {
-          showToast('Local Demo Mode active. Connect a Server Web App URL below to sync access codes.', 'info');
+          showToast('Local Demo Mode active. Connect aServer Web App URL below to sync access codes.', 'info');
         }
         return false;
       }
 
-      updateAccessCodeSheetSyncBadge('syncing', 'Saving to Server...');
+      updateAccessCodeSheetSyncBadge('syncing', 'Saving toServer...');
       try {
         await ensureSchoolGradeAccessHashesInitialized();
         const response = await fetch(scriptUrl, {
@@ -1187,15 +1187,15 @@
         updateAccessCodeSheetSyncBadge('saved', `Saved to Sheet (${nowStr})`);
         if (showFeedback) {
           const totalCodes = Object.values(schoolGradeAccessHashes).reduce((acc, gMap) => acc + Object.keys(gMap || {}).length, 0);
-          showToast(`Successfully saved all ${totalCodes} School & Grade Level Teacher Access Codes to Server!`, 'success');
+          showToast(`Successfully saved all ${totalCodes} School & Grade Level Teacher Access Codes toServer!`, 'success');
         }
         return true;
       } catch (err) {
-        console.warn('Could not sync schools & per-grade access codes to Server:', err);
+        console.warn('Could not sync schools & per-grade access codes toServer:', err);
         localStorage.setItem(STORAGE_KEY_PENDING_CODE_SYNC, 'true');
         updateAccessCodeSheetSyncBadge('error', 'Queued for Retry');
         if (showFeedback) {
-          showToast(`Could not save access codes to Server: ${err.message}`, 'error');
+          showToast(`Could not save access codes toServer: ${err.message}`, 'error');
         }
         return false;
       }
@@ -1595,7 +1595,7 @@
     }
 
     // =========================================================================
-    // SERVER (SERVER DATA BASE WEB APP) SYNC ENGINE
+    // SERVER (Server DATA BASE WEB APP) SYNC ENGINE
     // =========================================================================
     async function syncFromServer(silent = false) {
       if (!scriptUrl || forceLocalDemo) {
@@ -1707,7 +1707,7 @@
           updateLastSyncTime();
           if (!silent) {
             const alignedCount = getAlignedSchoolAndGradeRecords().length;
-            showToast(`Synced ${alignedCount} aligned record(s) & access codes from Server!`, 'success');
+            showToast(`Synced ${alignedCount} aligned record(s) & access codes fromServer!`, 'success');
           }
         } else {
           throw new Error(result.message || 'Invalid JSON response from Data base');
@@ -1940,6 +1940,7 @@
             ${escapeHtml(sec)}
           </span>
         `).join('');
+        const shortUpdated = formatShortUpdated(rec.updatedAt);
 
         return `
           <tr class="row-enter hover:bg-indigo-50/30 transition group">
@@ -1972,8 +1973,16 @@
                 ${sectionBadges}
               </div>
             </td>
-            <td class="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">
-              ${escapeHtml(rec.updatedAt || 'Just now')}
+            <td class="py-3.5 px-3 whitespace-nowrap">
+              <span
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100/90 text-slate-500 text-[11px] font-medium border border-slate-200/70"
+                title="Last updated: ${escapeHtml(rec.updatedAt || 'Now')}"
+              >
+                <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                ${escapeHtml(shortUpdated)}
+              </span>
             </td>
             <td class="py-3.5 px-5 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
@@ -2022,6 +2031,7 @@
               ${escapeHtml(sec)}
             </span>
           `).join('');
+          const shortUpdated = formatShortUpdated(rec.updatedAt);
 
           return `
             <div class="row-enter p-4 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 shadow-xs flex flex-col justify-between gap-3 transition">
@@ -2049,7 +2059,15 @@
               </div>
 
               <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-slate-400">Updated ${escapeHtml(rec.updatedAt || 'Just now')}</span>
+                <span
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100/90 text-slate-500 text-[11px] font-medium border border-slate-200/70"
+                  title="Last updated: ${escapeHtml(rec.updatedAt || 'Now')}"
+                >
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  ${escapeHtml(shortUpdated)}
+                </span>
                 <div class="inline-flex items-center gap-1.5">
                   <button
                     type="button"
@@ -2242,8 +2260,30 @@
     }
 
     function formatTimestamp(date) {
-      return date.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' +
-             date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      return date.toLocaleString([], {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function formatShortUpdated(value) {
+      const raw = String(value || '').trim();
+      if (!raw) return 'Today';
+      const parsed = new Date(raw);
+      if (!isNaN(parsed.getTime())) {
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const targetStart = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+        const diffDays = Math.round((todayStart - targetStart) / 86400000);
+        if (diffDays === 0) return 'Today';
+        if (diffDays === 1) return 'Yesterday';
+        return parsed.toLocaleDateString([], { month: 'short', day: 'numeric' });
+      }
+      const match = raw.match(/([A-Za-z]{3}\s+\d{1,2}|\d{1,2}\/\d{1,2})/);
+      return match ? match[1] : raw.slice(0, 10);
     }
 
     function getInitials(name) {
